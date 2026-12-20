@@ -34,8 +34,7 @@ def full(t):
 def angle(P):  # point of P^1 -> angle in [0,pi)
     return np.mod(np.arctan2(P[:, 1], P[:, 0]), np.pi)
 
-
-if __name__ == "__main__":
+def create_figure():
     ts = np.linspace(0, 2, 401)
     fig, ax = plt.subplots(figsize=(10, 4.8))
     spread = []
@@ -61,4 +60,3 @@ if __name__ == "__main__":
     for t in (0.5, 1.5):
         ax.axvline(t, color=C["red"], ls="--", lw=1)
     save_figure(fig, "ex4_sweep.png")
-    print(np.round(spread[::25], 3))

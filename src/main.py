@@ -2,19 +2,27 @@
 
 import argparse
 import os
-import subprocess
-import sys
 from pathlib import Path
 
-FIGURE_SCRIPTS = (
-    "fig1_affine_baseline.py",
-    "fig2_projective_map.py",
-    "fig3_single_map.py",
-    "fig4_attractor_repeller.py",
-    "fig5_hilbert.py",
-    "fig6_index.py",
-    "fig_ex4_sweep.py",
-    "fig7_ex4_sweep.py",
+from fig1_affine_baseline import create_figure as create_fig1
+from fig2_projective_map import create_figure as create_fig2
+from fig3_single_map import create_figure as create_fig3
+from fig4_attractor_repeller import create_figure as create_fig4
+from fig5_hilbert import create_figure as create_fig5
+from fig6_index import create_figure as create_fig6
+from fig7_ex4_sweep import create_figure as create_fig7
+from fig_ex4_sweep import create_figure as create_ex4_sweep
+
+
+FIGURE_CREATORS = (
+    create_fig1,
+    create_fig2,
+    create_fig3,
+    create_fig4,
+    create_fig5,
+    create_fig6,
+    create_ex4_sweep,
+    create_fig7,
 )
 
 
@@ -38,17 +46,9 @@ def main() -> None:
     output_dir = output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    script_dir = Path(__file__).resolve().parent
-    environment = os.environ.copy()
-    environment["PROJECTIVE_IFS_OUTPUT_DIR"] = str(output_dir)
-
-    for script_name in FIGURE_SCRIPTS:
-        subprocess.run(
-            [sys.executable, str(script_dir / script_name)],
-            cwd=script_dir,
-            env=environment,
-            check=True,
-        )
+    os.environ["PROJECTIVE_IFS_OUTPUT_DIR"] = str(output_dir)
+    for create_figure in FIGURE_CREATORS:
+        create_figure()
 
     print(f"Figures written to {output_dir}")
 

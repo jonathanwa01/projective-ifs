@@ -119,7 +119,7 @@ def panel(
     disk_axes(ax, title)
 
 
-if __name__ == "__main__":
+def create_figure():
     fig, axs = plt.subplots(1, 3, figsize=(15, 5.3))
     panel(axs[0], aff, "(a) affine Sierpinski IFS")
     panel(axs[1], conj(g, aff), "(b) same IFS through a projective map $g$")
