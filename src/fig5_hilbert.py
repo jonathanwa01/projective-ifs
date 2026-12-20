@@ -4,7 +4,7 @@ distance to the boundary is infinite. A projective map preserving K is an isomet
 import numpy as np
 from matplotlib import pyplot as plt
 
-from utils import C, disk_axes
+from utils import C, disk_axes, save_figure
 
 
 def hilbert(x, y):
@@ -72,4 +72,4 @@ ax.text(
     va="top",
     fontsize=11,
 )
-fig.savefig("../figures/fig5_hilbert.png")
+save_figure(fig, "fig5_hilbert.png")

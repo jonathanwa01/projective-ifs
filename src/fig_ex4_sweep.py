@@ -2,8 +2,10 @@
 The plane y=0 is invariant (second row (0,1,0)), the y-direction is contracted, so the dynamics
 of interest takes place on the projective line {y=0} ~ P^1 with the 2x2 matrices below."""
 
-from matplotlib import pyplot as plt
 import numpy as np
+from matplotlib import pyplot as plt
+
+from utils import C, chaos_game, save_figure
 
 
 def restricted(t):
@@ -58,5 +60,5 @@ if __name__ == "__main__":
         ax.axvline(t, color=C["green"], ls=":", lw=1)
     for t in (0.5, 1.5):
         ax.axvline(t, color=C["red"], ls="--", lw=1)
-    fig.savefig("../figures/ex4_sweep.png")
+    save_figure(fig, "ex4_sweep.png")
     print(np.round(spread[::25], 3))

@@ -6,7 +6,8 @@ from collections.abc import Callable
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Polygon
-from utils import C
+
+from utils import C, save_figure
 
 V: np.ndarray = np.array([[0, 0], [1, 0], [0.5, np.sqrt(3) / 2]])
 
@@ -76,4 +77,4 @@ fig.suptitle(
     "Euclidean IFS: contractions on $\\mathbb{R}^2$; the attractor emerges from any starting set",
     y=1.05,
 )
-fig.savefig("../figures/fig1_affine_baseline.png")
+save_figure(fig, "fig1_affine_baseline.png")

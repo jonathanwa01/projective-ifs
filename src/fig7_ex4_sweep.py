@@ -1,13 +1,14 @@
 """Fig. 7 + animation: paper Example 4. Limit set of the chaos game for F(t) on the invariant projective line.
 NOTE: numerical evidence only. The paper proves (Example 4) that F(0.5), F(1.5) have no attractor."""
 
-from matplotlib import pyplot as plt
-import numpy as np
-
-from utils import C, chaos_game
-from fig_ex4_sweep import restricted
-from PIL import Image
 import io
+
+import numpy as np
+from matplotlib import pyplot as plt
+from PIL import Image
+
+from fig_ex4_sweep import restricted
+from utils import C, chaos_game, output_path, save_figure
 
 
 def pos(P: np.ndarray) -> np.ndarray:
@@ -59,7 +60,7 @@ ax2.text(
     va="top",
     fontsize=10,
 )
-fig.savefig("../figures/fig7_ex4_sweep.png")
+save_figure(fig, "fig7_ex4_sweep.png")
 np.save("/tmp/occ.npy", np.array(occ))
 # animation
 frames = []
@@ -82,7 +83,7 @@ for t in np.linspace(0, 2, 81):
     frames.append(Image.open(b).convert("P"))
 
 frames[0].save(
-    "../figures/ex4_sweep.gif",
+    output_path("ex4_sweep.gif"),
     save_all=True,
     append_images=frames[1:] + frames[-2:0:-1],
     duration=90,

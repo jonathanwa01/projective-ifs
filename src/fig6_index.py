@@ -1,11 +1,11 @@
 """Fig. 6: the index (paper Prop. 12, Fig. 3 for P^1). P^1 is a circle. Attractor = clusters near x_m=(m,1);
 repeller = points near (m-1/2,1). index = number of components of P^1 \\ R that meet the attractor."""
 
-from matplotlib import pyplot as plt
 import numpy as np
+from matplotlib import pyplot as plt
 from numpy.typing import NDArray
 
-from utils import C, chaos_game
+from utils import C, chaos_game, save_figure
 
 
 def Lm(m: int, lam: float) -> NDArray[np.float64]:
@@ -104,4 +104,4 @@ fig.suptitle(
     "Index on the projective line (a circle): how many pieces of $\\mathbb{P}^1\\setminus R$ does $A$ occupy?",
     y=1.0,
 )
-fig.savefig("../figures/fig6_index.png")
+save_figure(fig, "fig6_index.png")

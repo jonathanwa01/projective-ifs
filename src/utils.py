@@ -1,7 +1,15 @@
 """Shared helpers: chaos game on P^2 / P^1 with homogeneous coordinates, disk-model plotting."""
 
-import numpy as np
+import os
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
 import matplotlib
+import numpy as np
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+from numpy.typing import ArrayLike, NDArray
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -16,27 +24,47 @@ plt.rcParams.update(
     }
 )
 # colourblind-safe (Okabe-Ito)
-C = dict(
-    blue="#0072B2",
-    orange="#E69F00",
-    green="#009E73",
-    red="#D55E00",
-    purple="#CC79A7",
-    sky="#56B4E9",
-    yellow="#F0E442",
-    black="#000000",
-)
+C = {
+    "blue": "#0072B2",
+    "orange": "#E69F00",
+    "green": "#009E73",
+    "red": "#D55E00",
+    "purple": "#CC79A7",
+    "sky": "#56B4E9",
+    "yellow": "#F0E442",
+    "black": "#000000",
+}
 
 
-def chaos_game(mats, n_chains=3000, n_steps=60, keep_last=20, seed=0, probs=None):
+def output_path(filename: str) -> Path:
+    """Return an output path, creating the configured figures directory."""
+    configured = os.environ.get("PROJECTIVE_IFS_OUTPUT_DIR")
+    directory = Path(configured) if configured else Path(__file__).parent.parent / "figures"
+    directory.mkdir(parents=True, exist_ok=True)
+    return directory / filename
+
+
+def save_figure(fig: Figure, filename: str) -> None:
+    """Save a Matplotlib figure in the configured figures directory."""
+    fig.savefig(output_path(filename))
+
+
+def chaos_game(
+    mats: Sequence[NDArray[np.float64]] | NDArray[np.float64],
+    n_chains: int = 3000,
+    n_steps: int = 60,
+    keep_last: int = 20,
+    seed: int = 0,
+    probs: Sequence[float] | None = None,
+) -> NDArray[np.float64]:
     """Run many parallel chains x -> L_m x (homogeneous coordinates, renormalised each step).
     Returns array (n_chains*keep_last, dim) of unit vectors (up to sign)."""
     rng = np.random.default_rng(seed)
     d = mats[0].shape[0]
-    X = rng.normal(size=(n_chains, d))
+    X: NDArray[np.float64] = rng.normal(size=(n_chains, d))
     X /= np.linalg.norm(X, axis=1, keepdims=True)
-    M = np.array(mats)
-    out = []
+    M: NDArray[np.float64] = np.array(mats)
+    out: list[NDArray[np.float64]] = []
     for s in range(n_steps):
         idx = rng.choice(len(mats), size=n_chains, p=probs)
         X = np.einsum("nij,nj->ni", M[idx], X)
@@ -46,14 +74,14 @@ def chaos_game(mats, n_chains=3000, n_steps=60, keep_last=20, seed=0, probs=None
     return np.concatenate(out)
 
 
-def to_disk(P):
+def to_disk(P: NDArray[np.float64]) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Disk model of P^2: representative on the upper hemisphere (z>=0), orthogonal projection to (x,y)."""
     P = P / np.linalg.norm(P, axis=1, keepdims=True)
     P = P * np.where(P[:, 2:3] < 0, -1, 1)
     return P[:, 0], P[:, 1]
 
 
-def disk_axes(ax, title=None):
+def disk_axes(ax: Axes, title: str | None = None) -> None:
     t = np.linspace(0, 2 * np.pi, 400)
     ax.plot(np.cos(t), np.sin(t), color="k", lw=1.2)
     ax.set_xlim(-1.03, 1.03)
@@ -64,7 +92,14 @@ def disk_axes(ax, title=None):
         ax.set_title(title)
 
 
-def density_disk(ax, P, res=500, cmap="magma", gamma=0.5, vmax_q=99.7):
+def density_disk(
+    ax: Axes,
+    P: NDArray[np.float64],
+    res: int = 500,
+    cmap: str = "magma",
+    gamma: float = 0.5,
+    vmax_q: float = 99.7,
+) -> NDArray[np.float64]:
     x, y = to_disk(P)
     H, _, _ = np.histogram2d(x, y, bins=res, range=[[-1, 1], [-1, 1]])
     H = H.T
@@ -76,7 +111,12 @@ def density_disk(ax, P, res=500, cmap="magma", gamma=0.5, vmax_q=99.7):
     return img
 
 
-def line_density(normals, res=500, n_pts=400, rng=None):
+def line_density(
+    normals: Sequence[ArrayLike] | NDArray[np.float64],
+    res: int = 500,
+    n_pts: int = 400,
+    rng: Any | None = None,
+) -> NDArray[np.float64]:
     """Accumulate the points of the lines {q: q.p=0} (p in `normals`) in the disk model."""
     H = np.zeros((res, res))
     th = np.linspace(0, np.pi, n_pts)

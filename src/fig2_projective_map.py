@@ -1,11 +1,10 @@
 """Fig. 2: what a projective map does. (a) points of P^2 as lines through 0 in R^3, chart = plane z=1.
 (b) grid in the chart and its image under a projective map (lines stay lines, parallels meet, a line goes to infinity)."""
 
-from matplotlib import pyplot as plt
 import numpy as np
+from matplotlib import pyplot as plt
 
-from utils import C
-
+from utils import C, save_figure
 
 L: np.ndarray = np.array(
     [[1.0, 0, 0], [0, 1.0, 0], [0.6, 0.3, 1.0]]
@@ -81,4 +80,4 @@ ax.set_aspect("equal")
 ax.set_title(
     "image: lines stay lines, parallels meet;\nred part: the side that was crossed by the\nline sent to infinity"
 )
-fig.savefig("../figures/fig2_projective_map.png")
+save_figure(fig, "fig2_projective_map.png")

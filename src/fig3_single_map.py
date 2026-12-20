@@ -1,11 +1,11 @@
 """Fig. 3 (Example 1): a single projective map has an attractor iff L has a dominant real eigenvalue.
 Attractor = the dominant eigenvector (a point), hyperplane repeller = span of the other eigenvectors (a line in P^2)."""
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from numpy.typing import NDArray
 
-from utils import C, disk_axes, to_disk
+from utils import C, disk_axes, save_figure, to_disk
 
 S: NDArray[np.float64] = np.array(
     [[1, 0.6, -0.3], [0.2, 1, 0.5], [0.1, -0.4, 1.0]]
@@ -123,4 +123,4 @@ for ax, title in zip(
         fontsize=14,
         color=C["blue"],
     )
-fig.savefig("../figures/fig3_single_map.png")
+save_figure(fig, "fig3_single_map.png")

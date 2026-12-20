@@ -1,15 +1,16 @@
 """Fig. 4: attractor and hyperplane repeller of projective IFS on P^2 (cf. paper Fig. 1).
 Repeller = union of lines whose normals form the attractor of the adjoint IFS F^t (transposed matrices), Theorem 3."""
 
-import matplotlib
-from matplotlib import pyplot as plt
-from matplotlib.axes import Axes
-import numpy as np
-from numpy.typing import ArrayLike, NDArray
-from scipy.ndimage import maximum_filter
 from collections.abc import Sequence
 
-from utils import C, chaos_game, disk_axes, line_density, to_disk
+import matplotlib
+import numpy as np
+from matplotlib import pyplot as plt
+from matplotlib.axes import Axes
+from numpy.typing import ArrayLike, NDArray
+from scipy.ndimage import maximum_filter
+
+from utils import C, chaos_game, disk_axes, line_density, save_figure, to_disk
 
 
 def conj(
@@ -123,4 +124,4 @@ if __name__ == "__main__":
     panel(axs[0], aff, "(a) affine Sierpinski IFS")
     panel(axs[1], conj(g, aff), "(b) same IFS through a projective map $g$")
     panel(axs[2], gen, "(c) genuinely projective IFS")
-    fig.savefig("../figures/fig4_attractor_repeller.png")
+    save_figure(fig, "fig4_attractor_repeller.png")
