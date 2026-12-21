@@ -48,16 +48,18 @@ def create_figure() -> None:
     ax2.set_ylabel("occupied bins\n(of 2000)")
     ax2.set_xlabel("parameter $t$")
 
+    ticks = [0, 0.5, 1, 1.5, 2]
     for ax in (ax1, ax2):
+        ax.set_xticks(ticks)
         for t in (0, 1, 2):
             ax.axvline(t, color=C["green"], ls=":", lw=1.2)
         for t in (0.5, 1.5):
-            ax.axvline(t, color=C["red"], ls="--", lw=1.2)
+            ax.axvline(t, color=C["red"], ls=":", lw=1.2)
 
     ax2.text(
         0.02,
         0.9,
-        "green: attractor exists (paper); red: no attractor (paper)",
+        "green: attractor exists; red: no attractor",
         transform=ax2.transAxes,
         va="top",
         fontsize=10,
