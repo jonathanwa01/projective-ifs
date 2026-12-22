@@ -34,6 +34,7 @@ def full(t):
 def angle(P):  # point of P^1 -> angle in [0,pi)
     return np.mod(np.arctan2(P[:, 1], P[:, 0]), np.pi)
 
+
 def create_figure():
     ts = np.linspace(0, 2, 401)
     fig, ax = plt.subplots(figsize=(10, 4.8))

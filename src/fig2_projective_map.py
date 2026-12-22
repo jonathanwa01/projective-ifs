@@ -30,7 +30,6 @@ def create_figure() -> None:
     ax.zaxis.set_ticks([])
     ax.view_init(18, -60)
 
-
     # grid
     def img(P: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Apply the projective map and return affine-chart coordinates and depths.
@@ -46,7 +45,6 @@ def create_figure() -> None:
         with np.errstate(all="ignore"):
             return Q[:, :2] / Q[:, 2:3], Q[:, 2]
 
-
     ax = fig.add_subplot(1, 3, 2)
     t = np.linspace(-3, 3, 600)
     for c in np.linspace(-3, 3, 25):
@@ -58,7 +56,12 @@ def create_figure() -> None:
 
     xs = np.linspace(-3.2, 3.2, 10)
     ax.plot(
-        xs, -(0.6 * xs + 1) / 0.3, color="k", ls="--", lw=2, label="line sent to infinity"
+        xs,
+        -(0.6 * xs + 1) / 0.3,
+        color="k",
+        ls="--",
+        lw=2,
+        label="line sent to infinity",
     )
     ax.set_xlim(-3.1, 3.1)
     ax.set_ylim(-3.1, 3.1)

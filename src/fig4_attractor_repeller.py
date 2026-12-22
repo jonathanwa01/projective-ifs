@@ -36,14 +36,11 @@ Vt: list[tuple[float, float]] = [
     (0.5, np.sqrt(3) / 2),
 ]
 aff: list[NDArray[np.float64]] = [
-    np.array([[0.5, 0, 0.5 * v[0]], [0, 0.5, 0.5 * v[1]], [0, 0, 1.0]])
-    for v in Vt
+    np.array([[0.5, 0, 0.5 * v[0]], [0, 0.5, 0.5 * v[1]], [0, 0, 1.0]]) for v in Vt
 ]
 
 # put chart centre at the middle of the triangle, then a perspective map g
-center: NDArray[np.float64] = np.array(
-    [[1, 0, -0.5], [0, 1, -0.29], [0, 0, 1.0]]
-)
+center: NDArray[np.float64] = np.array([[1, 0, -0.5], [0, 1, -0.29], [0, 0, 1.0]])
 aff = [center @ M @ np.linalg.inv(center) for M in aff]
 g: NDArray[np.float64] = np.array([[1.0, 0.1, 0], [0, 1.0, 0], [0.9, 0.5, 1.0]])
 
@@ -106,7 +103,7 @@ def panel(
         img,
         origin="lower",
         extent=(-1.0, 1.0, -1.0, 1.0),
-        cmap=matplotlib.colors.LinearSegmentedColormap.from_list( # type: ignore
+        cmap=matplotlib.colors.LinearSegmentedColormap.from_list(  # type: ignore
             "wo", ["white", C["orange"], C["red"]]
         ),
         vmin=0,

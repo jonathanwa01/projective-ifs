@@ -8,9 +8,7 @@ from numpy.typing import NDArray
 from utils import C, disk_axes, save_figure, to_disk
 
 # Constants
-S: NDArray[np.float64] = np.array(
-    [[1, 0.6, -0.3], [0.2, 1, 0.5], [0.1, -0.4, 1.0]]
-)
+S: NDArray[np.float64] = np.array([[1, 0.6, -0.3], [0.2, 1, 0.5], [0.1, -0.4, 1.0]])
 D: NDArray[np.float64] = np.diag([3.0, 1.4, 1.0])
 
 L: NDArray[np.float64] = S @ D @ np.linalg.inv(S)
@@ -60,7 +58,6 @@ def repeller_curve(
     return np.outer(np.cos(angles), a) + np.outer(np.sin(angles), b)
 
 
-
 def create_figure() -> None:
     fig, axs = plt.subplots(1, 2, figsize=(11, 5.2))
     for ax, title in zip(
@@ -106,7 +103,9 @@ def create_figure() -> None:
         )
         ax = axs[1]
         ax.axis("off")
-        ax.text(0, 0.9, "$L_f = S\\,\\mathrm{diag}(3,\\,1.4,\\,1)\\,S^{-1}$", fontsize=15)
+        ax.text(
+            0, 0.9, "$L_f = S\\,\\mathrm{diag}(3,\\,1.4,\\,1)\\,S^{-1}$", fontsize=15
+        )
         ax.text(0, 0.7, "eigenvalues: 3 > 1.4 > 1", fontsize=14)
         ax.text(
             0,

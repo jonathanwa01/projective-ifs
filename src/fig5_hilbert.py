@@ -24,7 +24,6 @@ def hilbert(x, y):
     return np.log(((1 - ta) / (0 - ta)) * ((tb - 0) / (tb - 1)))
 
 
-
 def create_figure() -> None:
     fig, axs = plt.subplots(1, 2, figsize=(11, 5.3))
     g = np.linspace(-1, 1, 700)

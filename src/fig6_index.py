@@ -43,7 +43,6 @@ def circ(P: NDArray[np.float64], c: float = 2.0, w: float = 0.9) -> NDArray[np.f
     return 2 * np.arctan2(x - c, w)
 
 
-
 def create_figure() -> None:
     fig, axs = plt.subplots(1, 3, figsize=(14, 4.8))
     lam = 10
@@ -52,7 +51,11 @@ def create_figure() -> None:
         mats = [Lm(m, lam) for m in range(1, Mn + 1)]
         A = chaos_game(mats, n_chains=2000, n_steps=80, keep_last=5, seed=1)
         R = chaos_game(
-            [np.linalg.inv(M) for M in mats], n_chains=2000, n_steps=80, keep_last=5, seed=2
+            [np.linalg.inv(M) for M in mats],
+            n_chains=2000,
+            n_steps=80,
+            keep_last=5,
+            seed=2,
         )
 
         c0 = (Mn + 1) / 2
@@ -90,7 +93,9 @@ def create_figure() -> None:
         cuts = np.array([c.mean() for c in clusters])
         cuts = np.sort(cuts)
         labels = (
-            np.searchsorted(cuts, np.mod(ta, 2 * np.pi)) % len(cuts) if len(cuts) > 0 else 0
+            np.searchsorted(cuts, np.mod(ta, 2 * np.pi)) % len(cuts)
+            if len(cuts) > 0
+            else 0
         )
         idx = len(np.unique(labels))
 

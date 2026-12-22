@@ -24,7 +24,6 @@ def pos(P: np.ndarray) -> np.ndarray:
     return np.mod(np.arctan2(P[:, 0], P[:, 1]), np.pi)
 
 
-
 def create_figure() -> None:
     ts = np.linspace(0, 2, 601)
     occ = []
@@ -37,7 +36,12 @@ def create_figure() -> None:
         P = chaos_game(restricted(t), n_chains=1500, n_steps=300, keep_last=3, seed=3)
         p = pos(P)
         ax1.plot(
-            np.full_like(p, t), p / np.pi, ",", color=C["blue"], alpha=0.4, rasterized=True
+            np.full_like(p, t),
+            p / np.pi,
+            ",",
+            color=C["blue"],
+            alpha=0.4,
+            rasterized=True,
         )
         h, _ = np.histogram(p, bins=2000, range=(0, np.pi))
         occ.append((h > 0).sum())

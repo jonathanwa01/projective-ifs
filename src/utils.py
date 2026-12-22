@@ -39,7 +39,9 @@ C = {
 def output_path(filename: str) -> Path:
     """Return an output path, creating the configured figures directory."""
     configured = os.environ.get("PROJECTIVE_IFS_OUTPUT_DIR")
-    directory = Path(configured) if configured else Path(__file__).parent.parent / "figures"
+    directory = (
+        Path(configured) if configured else Path(__file__).parent.parent / "figures"
+    )
     directory.mkdir(parents=True, exist_ok=True)
     return directory / filename
 
@@ -58,7 +60,21 @@ def chaos_game(
     probs: Sequence[float] | None = None,
 ) -> NDArray[np.float64]:
     """Run many parallel chains x -> L_m x (homogeneous coordinates, renormalised each step).
-    Returns array (n_chains*keep_last, dim) of unit vectors (up to sign)."""
+    Returns array (n_chains*keep_last, dim) of unit vectors (up to sign).
+
+    Args:
+        mats: Sequence of projective matrices (or a single array of shape (n_maps,
+            dim, dim)).
+        n_chains: Number of parallel chains to run.
+        n_steps: Number of steps to run each chain.
+        keep_last: Number of last steps to keep for each chain.
+        seed: Random seed for reproducibility.
+        probs: Optional probabilities for choosing each map. If None, uniform probabilities are used.
+
+    Returns:
+        Array of shape (n_chains*keep_last, dim) containing the last `keep_last` points of each chain, renormalised to unit length.
+
+    """
     rng = np.random.default_rng(seed)
     d = mats[0].shape[0]
     X: NDArray[np.float64] = rng.normal(size=(n_chains, d))
@@ -106,7 +122,11 @@ def density_disk(
     v = np.percentile(H[H > 0], vmax_q) if (H > 0).any() else 1
     img = np.clip(H / v, 0, 1) ** gamma
     ax.imshow(
-        img, origin="lower", extent=(-1.0, 1.0, -1.0, 1.0), cmap=cmap, interpolation="nearest"
+        img,
+        origin="lower",
+        extent=(-1.0, 1.0, -1.0, 1.0),
+        cmap=cmap,
+        interpolation="nearest",
     )
     return img
 
