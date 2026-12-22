@@ -106,7 +106,7 @@ def density_disk(
     v = np.percentile(H[H > 0], vmax_q) if (H > 0).any() else 1
     img = np.clip(H / v, 0, 1) ** gamma
     ax.imshow(
-        img, origin="lower", extent=[-1, 1, -1, 1], cmap=cmap, interpolation="nearest"
+        img, origin="lower", extent=(-1.0, 1.0, -1.0, 1.0), cmap=cmap, interpolation="nearest"
     )
     return img
 

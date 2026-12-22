@@ -73,7 +73,6 @@ def create_figure() -> None:
     ax.plot(pts[:, 0], pts[:, 1], ",", color=C["green"])
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title("chaos game")
     fig.suptitle(
         "Euclidean IFS: contractions on $\\mathbb{R}^2$; the attractor emerges from any starting set",
         y=1.05,
